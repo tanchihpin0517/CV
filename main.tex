@@ -25,6 +25,7 @@
     colorlinks=true,
     urlcolor=primaryColor
 ]{hyperref} % for links, metadata and bookmarks
+\usepackage[normalem]{ulem} % for underlined publication links (normalem keeps \emph as italic)
 \usepackage[pscoord]{eso-pic} % for floating text on the page
 \usepackage{calc} % for calculating lengths
 \usepackage{bookmark} % for bookmarks
@@ -62,6 +63,7 @@
 \pagestyle{customFooterStyle}
 
 \titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+\titleformat{\subsection}{\needspace{5\baselineskip}\normalfont\large\bfseries}{\thesubsection}{1em}{} % keep subsection title with its first entry
 
 \titlespacing{\section}{
     % left space:
@@ -101,6 +103,7 @@
 
 
 \newenvironment{onecolentry}{
+    \needspace{4\baselineskip} % keep each entry on one page
     \begin{adjustwidth}{
         0.2 cm + 0.00001 cm
     }{
@@ -141,8 +144,11 @@
 % save the original href command in a new command:
 \let\hrefWithoutArrow\href
 
+% publication links: black and underlined
+\newcommand{\publink}[2]{\href{#1}{\color{black}\uline{#2}}}
+
 % new command for external links:
-\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
+% \renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
 
 
 \begin{document}
@@ -164,7 +170,7 @@
         % \kern 0.25 cm%
         % \AND%
         \kern 0.25 cm%
-        \mbox{\hrefWithoutArrow{mailto:tanchihpin0517@gmail.com}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}tanchihpin0517@gmail.com}}%
+        \mbox{\hrefWithoutArrow{mailto:tanchihpin0517@gmail.com}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}Email}}%
         \kern 0.25 cm%
         % \AND%
         % \kern 0.25 cm%
@@ -172,15 +178,19 @@
         % \kern 0.25 cm%
         \AND%
         \kern 0.25 cm%
-        \mbox{\hrefWithoutArrow{https://tanchihpin0517.github.io/}{\color{black}{\footnotesize\faLink}\hspace*{0.13cm}tanchihpin0517.github.io}}%
+        \mbox{\hrefWithoutArrow{https://tanchihpin0517.github.io/}{\color{black}{\footnotesize\faLink}\hspace*{0.13cm}Website}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{https://scholar.google.com/citations?user=lFp0KIYAAAAJ}{\color{black}{\footnotesize\faGraduationCap}\hspace*{0.13cm}Google Scholar}}%
         \kern 0.25 cm%
         % \AND%
         % \kern 0.25 cm%
         % \mbox{\hrefWithoutArrow{https://linkedin.com/in/yourusername}{\color{black}{\footnotesize\faLinkedinIn}\hspace*{0.13cm}yourusername}}%
         % \kern 0.25 cm%
-        % \AND%
-        % \kern 0.25 cm%
-        % \mbox{\hrefWithoutArrow{https://github.com/yourusername}{\color{black}{\footnotesize\faGithub}\hspace*{0.13cm}yourusername}}%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{https://github.com/tanchihpin0517}{\color{black}{\footnotesize\faGithub}\hspace*{0.13cm}GitHub}}%
     \end{header}
 
     \vspace{0.3 cm - 0.3 cm}
@@ -321,43 +331,53 @@
 
     
     \section{Publications}
-    \subsection{Conference}
+    \raggedright % left-align publication entries (no stretched spaces or overflow)
+    \subsection{Conference Papers}
         % \begin{samepage}
-            
-            
+
+
+            \begin{onecolentry}{}
+                \textbf{MPEcho: A Melody and Phoneme-Aware Generative Framework for Controllable Cover Song Generation}
+
+                \mbox{Wei-Jaw Lee}, \mbox{Hsuan-Yu Yeh}, \mbox{Ting-Yi Hu}, \mbox{\textbf{\textit{Chih-Pin Tan}}}, \mbox{Fang-Duo Tsai}, \mbox{Yi-Hsuan Yang}.
+                International Society for Music Information Retrieval Conference (\textbf{ISMIR}), 2026.
+                (\publink{https://arxiv.org/abs/2607.26698}{paper}, \publink{https://github.com/YatingMusic/MPEcho}{code}, \publink{https://lonian6.github.io/MPEcho.github.io/}{demo})
+            \end{onecolentry}
+            \vspace{0.50 cm}
+
+            \begin{onecolentry}{}
+                \textbf{Time-Shifted Token Scheduling for Symbolic Music Generation}
+
+                \mbox{Ting-Kang Wang}, \mbox{\textbf{\textit{Chih-Pin Tan}}}, \mbox{Yi-Hsuan Yang}.
+                IEEE International Conference on Acoustics, Speech and Signal Processing (\textbf{ICASSP}), 2026.
+                (\publink{https://arxiv.org/abs/2509.23749}{paper}, \publink{https://github.com/tklovln/dp-scheduling}{code})
+            \end{onecolentry}
+            \vspace{0.50 cm}
+
             \begin{onecolentry}{}
                 \textbf{PiCoGen2: Piano Cover Generation with Transfer Learning Approach and Weakly Aligned Data}
 
-                % \vspace{0.10 cm}
-
-                \mbox{\textbf{\textit{Chih-Pin Tan}}}, \mbox{Hsin Ai}, \mbox{Yi-Hsin Chang}, \mbox{Shuen-Huei Guan}, \mbox{Yi-Hsuan Yang}
-
-                % \vspace{0.1 cm}
-                International Society for Music Information Retrieval Conference (\textbf{ISMIR}), 2024
+                \mbox{\textbf{\textit{Chih-Pin Tan}}}, \mbox{Hsin Ai}, \mbox{Yi-Hsin Chang}, \mbox{Shuen-Huei Guan}, \mbox{Yi-Hsuan Yang}.
+                International Society for Music Information Retrieval Conference (\textbf{ISMIR}), 2024.
+                (\publink{https://arxiv.org/abs/2408.01551}{paper}, \publink{https://github.com/tanchihpin0517/PiCoGen/tree/v2}{code}, \publink{https://tanchihpin0517.github.io/PiCoGen/picogen2.html}{demo})
             \end{onecolentry}
             \vspace{0.50 cm}
 
             \begin{onecolentry}{}
                 \textbf{PiCoGen: Generate Piano Covers with a Two-stage Approach}
 
-                % \vspace{0.10 cm}
-
-                \mbox{\textbf{\textit{Chih-Pin Tan}}}, \mbox{Shuen-Huei Guan}, \mbox{Yi-Hsuan Yang}
-
-                % \vspace{0.1 cm}
-                International Conference on Multimedia Retrieval (\textbf{ICMR}), 2024
+                \mbox{\textbf{\textit{Chih-Pin Tan}}}, \mbox{Shuen-Huei Guan}, \mbox{Yi-Hsuan Yang}.
+                International Conference on Multimedia Retrieval (\textbf{ICMR}), 2024.
+                (\publink{https://arxiv.org/abs/2407.20883}{paper}, \publink{https://github.com/tanchihpin0517/PiCoGen/tree/v1}{code}, \publink{https://tanchihpin0517.github.io/PiCoGen/picogen1.html}{demo})
             \end{onecolentry}
             \vspace{0.50 cm}
             
             \begin{onecolentry}{}
                 \textbf{Melody Infilling with User-Provided Structural Context}
 
-                % \vspace{0.10 cm}
-
-                \mbox{\textbf{\textit{Chih-Pin Tan}}}, \mbox{Alvin WY Su}, \mbox{Yi-Hsuan Yang}
-
-                % \vspace{0.1 cm}
-                International Society for Music Information Retrieval Conference (\textbf{ISMIR}), 2022
+                \mbox{\textbf{\textit{Chih-Pin Tan}}}, \mbox{Alvin WY Su}, \mbox{Yi-Hsuan Yang}.
+                International Society for Music Information Retrieval Conference (\textbf{ISMIR}), 2022.
+                (\publink{https://arxiv.org/abs/2210.02829}{paper}, \publink{https://github.com/tanchihpin0517/structure-aware_infilling}{code}, \publink{https://tanchihpin0517.github.io/structure-aware_infilling/}{demo})
             \end{onecolentry}
             
             
@@ -365,16 +385,25 @@
 
         % \end{samepage}
 
-    \subsection{Workshop}
+    \subsection{Workshop Papers \& Late Breaking Demos}
+            \begin{onecolentry}{}
+                \textbf{Making the Most of Limited Data: Score-Aware Training for Text-to-Music Generation}
+
+                \mbox{Yun-Chen Cheng}, \mbox{Tzu-Hung Huang}, \mbox{\textbf{\textit{Chih-Pin Tan}}}.
+                IEEE International Conference on Multimedia and Expo (\textbf{ICME}), Grand Challenge on Academic Text-to-Music Generation, 2026 \textbf{(3rd Place, Efficiency Track)}.
+                (\publink{https://arxiv.org/abs/2606.07387}{paper}, \publink{https://github.com/hhhhaura/icme26-attm-challenge-purplemusic}{code})
+            \end{onecolentry}
+            \vspace{0.50 cm}
+
             \begin{onecolentry}{}
                 \textbf{Segment-Factorized Full-Song Generation on Symbolic Piano Music}
-                
-                \mbox{Ping-Yi Chen}, \mbox{\textbf{\textit{Chih-Pin Tan}}}, \mbox{Yi-Hsuan Yang}
-                
-                Conference on Neural Information Processing Systems (\textbf{NeurIPS}), Workshop on AI for Music, 2025
+
+                \mbox{Ping-Yi Chen}, \mbox{\textbf{\textit{Chih-Pin Tan}}}, \mbox{Yi-Hsuan Yang}.
+                Conference on Neural Information Processing Systems (\textbf{NeurIPS}), Workshop on AI for Music, 2025.
+                (\publink{https://arxiv.org/abs/2510.05881}{paper}, \publink{https://github.com/eri24816/segmented-full-song-gen}{code}, \publink{https://www.youtube.com/watch?v=YkrsK2dMfU8}{video})
             \end{onecolentry}
             
-    \subsection{Demo}
+            \vspace{0.50 cm}
             % \begin{onecolentry}{}
             %     \textbf{LargeSHS: A Large-scale Dataset of Music Adaptation}
                 
@@ -386,12 +415,18 @@
             \begin{onecolentry}{}
                 \textbf{Music Score Expansion with Variable-Length Infilling}
 
-                % \vspace{0.10 cm}
+                \mbox{\textbf{\textit{Chih-Pin Tan}}}, \mbox{Chin-Jui Chang}, \mbox{Alvin WY Su}, \mbox{Yi-Hsuan Yang}.
+                International Society for Music Information Retrieval Conference (\textbf{ISMIR}), Late Breaking Demo, 2021.
+                (\publink{https://arxiv.org/abs/2111.06046}{paper}, \publink{https://github.com/tanchihpin0517/variable-length-piano-expansion}{code}, \publink{https://tanchihpin0517.github.io/variable-length-piano-expansion/}{demo})
+            \end{onecolentry}
 
-                \mbox{\textbf{\textit{Chih-Pin Tan}}}, \mbox{Chin-Jui Chang}, \mbox{Alvin WY Su}, \mbox{Yi-Hsuan Yang}
+    \subsection{Under Review}
+            \begin{onecolentry}{}
+                \textbf{Piano2Pop: Expanding Piano Demos into Pop Productions Without Aligned Supervision}
 
-                % \vspace{0.1 cm}
-                International Society for Music Information Retrieval Conference (\textbf{ISMIR}), Late Breaking Demo, 2021
+                \mbox{Yun-Chen Cheng}, \mbox{\textbf{\textit{Chih-Pin Tan}}}, \mbox{Tzu-Hung Huang}, \mbox{Yi-Hsuan Yang}.
+                arXiv preprint arXiv:2610.31510, 2026 \textit{(Submitted to ICASSP 2027)}.
+                (\publink{https://arxiv.org/abs/2610.31510}{paper}, \publink{https://hhhhaura.github.io/piano2pop/}{demo})
             \end{onecolentry}
     
     % \section{Projects}
